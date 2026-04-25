@@ -1,7 +1,7 @@
 import { prisma } from "@/lib/prisma";
 import { redirect } from "next/navigation";
-import { Truck } from "lucide-react";
 import SignUpForm from "./_components/SignUpForm";
+import CampaignSelector from "./_components/CampaignSelector";
 
 export default async function SignUpPage({
   searchParams,
@@ -11,10 +11,13 @@ export default async function SignUpPage({
   const { ref } = await searchParams;
   const campaignId = ref ? parseInt(ref, 10) : null;
 
+  const campaigns = await prisma.campaign.findMany({
+    select: { id: true, name: true, source: true },
+    orderBy: { id: "asc" },
+  });
+
   if (campaignId) {
-    const campaign = await prisma.campaign.findUnique({
-      where: { id: campaignId },
-    });
+    const campaign = campaigns.find((c) => c.id === campaignId);
     if (!campaign) {
       redirect("/signup");
     }
@@ -24,10 +27,10 @@ export default async function SignUpPage({
     <div className="min-h-screen bg-gray-50 flex flex-col">
       <div className="max-w-md mx-auto w-full min-h-screen flex flex-col">
         <header className="bg-white border-b border-gray-200 px-4 py-4 flex items-center gap-3">
-          <div className="w-9 h-9 bg-emerald-600 rounded-lg flex items-center justify-center">
-            <Truck className="w-5 h-5 text-white" />
-          </div>
-          <span className="font-semibold text-gray-900">DriveFleet</span>
+          <CampaignSelector
+            campaigns={campaigns}
+            selectedId={campaignId ?? campaigns[0]?.id ?? null}
+          />
         </header>
 
         <div className="bg-white px-4 pb-4">

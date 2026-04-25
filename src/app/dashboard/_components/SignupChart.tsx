@@ -45,6 +45,7 @@ export default function SignupChart({ campaign }: SignupChartProps) {
         date: s.date.slice(5),
         total: s.count,
         completed,
+        remaining: s.count - completed,
         cumTotal: ct,
         cumCompleted: cc,
       };
@@ -129,21 +130,22 @@ export default function SignupChart({ campaign }: SignupChartProps) {
             />
             <Bar
               yAxisId="right"
-              dataKey="total"
-              fill="rgba(96,165,250,0.35)"
-              stroke="rgba(96,165,250,0.7)"
-              strokeWidth={1}
-              radius={[3, 3, 0, 0]}
-              name="Daily Total"
-            />
-            <Bar
-              yAxisId="right"
               dataKey="completed"
-              fill="rgba(16,185,129,0.55)"
+              stackId="daily"
+              fill="rgba(16,185,129,0.6)"
               stroke="rgba(16,185,129,0.8)"
               strokeWidth={1}
               radius={[3, 3, 0, 0]}
               name="Daily Completed"
+            />
+            <Bar
+              yAxisId="right"
+              dataKey="remaining"
+              stackId="daily"
+              fill="rgba(96,165,250,0.25)"
+              stroke="rgba(96,165,250,0.5)"
+              strokeWidth={1}
+              name="Daily Total"
             />
             <Line
               yAxisId="left"

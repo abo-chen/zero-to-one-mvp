@@ -7,6 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "setup": "pnpm install && pnpm prisma migrate dev && pnpm prisma db seed && pnpm dev",
     "test": "vitest run",
     "test:watch": "vitest"
   },

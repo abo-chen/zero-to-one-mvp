@@ -38,7 +38,7 @@ interface SignUpFormProps {
   campaignId: number | null;
 }
 
-export default function SignUpForm({ campaignId }: SignUpFormProps) {
+function SignUpForm({ campaignId }: SignUpFormProps) {
   const router = useRouter();
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -212,3 +212,5 @@ export default function SignUpForm({ campaignId }: SignUpFormProps) {
     </form>
   );
 }
+
+export default SignUpForm;
