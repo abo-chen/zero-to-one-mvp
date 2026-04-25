@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campaign Dashboard — DriveFleet</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    * { font-family: 'Inter', sans-serif; }
+  </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+
+  <!-- Top nav -->
+  <nav class="bg-white border-b border-gray-200 sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-6 h-14 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 bg-emerald-600 rounded-lg flex items-center justify-center">
+          <i data-lucide="truck" class="w-4 h-4 text-white"></i>
+        </div>
+        <span class="font-semibold text-gray-900">DriveFleet</span>
+        <span class="text-gray-300 mx-2">/</span>
+        <span class="text-sm text-gray-500">Campaign Dashboard</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <button class="text-gray-500 hover:text-gray-700 transition"><i data-lucide="bell" class="w-5 h-5"></i></button>
+        <div class="w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center">
+          <i data-lucide="user" class="w-4 h-4 text-gray-500"></i>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="max-w-7xl mx-auto px-6 py-8">
+
+    <!-- Header row -->
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
+      <div>
+        <h1 class="text-2xl font-bold text-gray-900">Campaign Analytics</h1>
+        <p class="text-sm text-gray-500 mt-1">Track driver acquisition across all channels</p>
+      </div>
+      <!-- Date range filter -->
+      <div class="flex items-center gap-2">
+        <div class="relative">
+          <i data-lucide="calendar" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400"></i>
+          <input type="date" id="dateFrom" value="2026-04-01"
+            class="pl-10 pr-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+        </div>
+        <span class="text-gray-400 text-sm">to</span>
+        <div class="relative">
+          <i data-lucide="calendar" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400"></i>
+          <input type="date" id="dateTo" value="2026-04-24"
+            class="pl-10 pr-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+        </div>
+        <button onclick="filterByDate()" class="px-4 py-2 bg-emerald-600 text-white text-sm font-medium rounded-lg hover:bg-emerald-700 transition">
+          Apply
+        </button>
+      </div>
+    </div>
+
+    <!-- Campaign table -->
+    <div class="bg-white rounded-xl border border-gray-200 overflow-hidden mb-8">
+      <div class="px-6 py-4 border-b border-gray-200 flex items-center justify-between">
+        <h2 class="font-semibold text-gray-900">Campaigns</h2>
+        <div class="relative">
+          <i data-lucide="search" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400"></i>
+          <input type="text" id="searchCampaign" placeholder="Search campaigns..."
+            oninput="filterCampaigns()"
+            class="pl-10 pr-4 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 w-64">
+        </div>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="bg-gray-50 text-left text-gray-500">
+              <th class="px-6 py-3 font-medium">Campaign</th>
+              <th class="px-6 py-3 font-medium">Source</th>
+              <th class="px-6 py-3 font-medium text-right">Total Sign-Ups</th>
+              <th class="px-6 py-3 font-medium text-right">Completed</th>
+              <th class="px-6 py-3 font-medium text-right">Conversion</th>
+              <th class="px-6 py-3 font-medium text-center">Trend</th>
+            </tr>
+          </thead>
+          <tbody id="campaign-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Sign-ups over time chart -->
+    <div class="bg-white rounded-xl border border-gray-200 p-6 mb-8">
+      <div class="flex items-center justify-between mb-6">
+        <div>
+          <h2 class="font-semibold text-gray-900">Sign-Ups Over Time</h2>
+          <p class="text-sm text-gray-500 mt-0.5" id="chart-campaign-label"></p>
+        </div>
+        <div class="flex items-center gap-4 text-xs">
+          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-blue-400"></span> Total</span>
+          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500"></span> Completed</span>
+          <span class="flex items-center gap-1.5"><span class="w-8 h-0.5 bg-blue-600 rounded"></span> Cum. Total</span>
+          <span class="flex items-center gap-1.5"><span class="w-8 h-0.5 bg-emerald-600 rounded"></span> Cum. Completed</span>
+        </div>
+      </div>
+      <canvas id="chart-overview" height="100"></canvas>
+    </div>
+
+  </div>
+
+  <script>
+    lucide.createIcons();
+
+    // --- Mock data ---
+    const campaigns = [
+      {
+        name: 'Spring Launch — Facebook',
+        source: 'facebook',
+        sourceColor: 'bg-blue-100 text-blue-700',
+        total: 124,
+        completed: 89,
+        daily: [8,12,15,10,18,14,11,16,9,13,15,12,8,14,10,7,13,11,16,9,12,14,8,10]
+      },
+      {
+        name: 'Brand Search — Google',
+        source: 'google',
+        sourceColor: 'bg-red-100 text-red-700',
+        total: 87,
+        completed: 58,
+        daily: [5,7,4,8,6,9,5,7,6,4,8,5,7,6,3,5,4,6,7,5,4,6,3,5]
+      },
+      {
+        name: 'Driver Referral Program',
+        source: 'referral',
+        sourceColor: 'bg-emerald-100 text-emerald-700',
+        total: 63,
+        completed: 42,
+        daily: [3,4,5,3,4,6,3,5,4,2,3,5,4,3,2,4,3,5,2,3,4,2,3,4]
+      },
+      {
+        name: 'Instagram Stories — Q2',
+        source: 'facebook',
+        sourceColor: 'bg-blue-100 text-blue-700',
+        total: 45,
+        completed: 20,
+        daily: [2,3,1,2,4,2,1,3,2,1,2,3,2,1,2,3,1,2,3,1,2,2,1,2]
+      },
+      {
+        name: 'YouTube Pre-roll Ads',
+        source: 'google',
+        sourceColor: 'bg-red-100 text-red-700',
+        total: 28,
+        completed: 9,
+        daily: [1,2,1,1,2,1,0,1,2,1,1,0,1,1,2,1,0,1,1,1,0,1,1,1]
+      }
+    ];
+
+    // --- Selected campaign index ---
+    let selectedCampaignIdx = 0;
+
+    // --- Render campaign table ---
+    function renderCampaigns(list) {
+      const tbody = document.getElementById('campaign-tbody');
+      tbody.innerHTML = list.map((c, _i) => {
+        const realIdx = campaigns.indexOf(c);
+        const rate = ((c.completed / c.total) * 100).toFixed(1);
+        const barW = rate;
+        const barColor = rate >= 60 ? 'bg-emerald-500' : rate >= 40 ? 'bg-amber-500' : 'bg-red-500';
+        const isSelected = realIdx === selectedCampaignIdx;
+        return `
+          <tr class="border-t border-gray-100 hover:bg-emerald-50 transition cursor-pointer ${isSelected ? 'bg-emerald-50 ring-1 ring-inset ring-emerald-200' : ''}" onclick="selectCampaign(${realIdx})">
+            <td class="px-6 py-4">
+              <div class="font-medium text-gray-900">${c.name}</div>
+              <div class="text-xs text-gray-400 mt-0.5">ref=${c.name.split(' — ')[0].toLowerCase().replace(/\s+/g,'-')}</div>
+            </td>
+            <td class="px-6 py-4">
+              <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium ${c.sourceColor}">
+                ${c.source}
+              </span>
+            </td>
+            <td class="px-6 py-4 text-right font-medium text-gray-900">${c.total}</td>
+            <td class="px-6 py-4 text-right font-medium text-gray-900">${c.completed}</td>
+            <td class="px-6 py-4 text-right">
+              <div class="flex items-center justify-end gap-2">
+                <div class="w-16 h-1.5 bg-gray-100 rounded-full overflow-hidden">
+                  <div class="h-full ${barColor} rounded-full" style="width:${barW}%"></div>
+                </div>
+                <span class="font-medium text-gray-900">${rate}%</span>
+              </div>
+            </td>
+            <td class="px-6 py-4 text-center">
+              <canvas id="spark-${realIdx}" width="80" height="28"></canvas>
+            </td>
+          </tr>`;
+      }).join('');
+
+      // sparklines
+      list.forEach((c) => {
+        const realIdx = campaigns.indexOf(c);
+        const canvas = document.getElementById('spark-' + realIdx);
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        const data = c.daily.slice(-7);
+        const max = Math.max(...data);
+        const step = 80 / (data.length - 1);
+        ctx.strokeStyle = '#10b981';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        data.forEach((v, j) => {
+          const x = j * step;
+          const y = 28 - (v / max) * 24 - 2;
+          j === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+        });
+        ctx.stroke();
+      });
+    }
+
+    // --- Build chart data for a campaign ---
+    function buildChartData(c) {
+      const ratio = c.completed / c.total;
+      const dailyCompleted = c.daily.map(v => Math.round(v * ratio));
+      let cumTotal = 0, cumCompleted = 0;
+      const cumTotalArr = [];
+      const cumCompletedArr = [];
+      c.daily.forEach((v, i) => {
+        cumTotal += v;
+        cumCompleted += dailyCompleted[i];
+        cumTotalArr.push(cumTotal);
+        cumCompletedArr.push(cumCompleted);
+      });
+      return { dailyCompleted, cumTotalArr, cumCompletedArr };
+    }
+
+    // --- Chart instance ---
+    const ctx = document.getElementById('chart-overview').getContext('2d');
+    const labels = Array.from({length: 24}, (_, i) => `Apr ${(i+1).toString().padStart(2,'0')}`);
+
+    function getChartDatasets(c) {
+      const { dailyCompleted, cumTotalArr, cumCompletedArr } = buildChartData(c);
+      return [
+        {
+          type: 'bar',
+          label: 'Daily Total',
+          data: c.daily,
+          backgroundColor: 'rgba(96,165,250,0.35)',
+          borderColor: 'rgba(96,165,250,0.7)',
+          borderWidth: 1,
+          borderRadius: 3,
+          yAxisID: 'yRight',
+          order: 2
+        },
+        {
+          type: 'bar',
+          label: 'Daily Completed',
+          data: dailyCompleted,
+          backgroundColor: 'rgba(16,185,129,0.55)',
+          borderColor: 'rgba(16,185,129,0.8)',
+          borderWidth: 1,
+          borderRadius: 3,
+          yAxisID: 'yRight',
+          order: 1
+        },
+        {
+          type: 'line',
+          label: 'Cum. Total',
+          data: cumTotalArr,
+          borderColor: '#2563eb',
+          borderWidth: 2,
+          pointRadius: 0,
+          tension: 0.3,
+          yAxisID: 'yLeft',
+          order: 0
+        },
+        {
+          type: 'line',
+          label: 'Cum. Completed',
+          data: cumCompletedArr,
+          borderColor: '#059669',
+          borderWidth: 2,
+          pointRadius: 0,
+          tension: 0.3,
+          yAxisID: 'yLeft',
+          order: 0
+        }
+      ];
+    }
+
+    const overviewChart = new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels,
+        datasets: getChartDatasets(campaigns[0])
+      },
+      options: {
+        responsive: true,
+        interaction: { intersect: false, mode: 'index' },
+        plugins: { legend: { display: false }, tooltip: { callbacks: {
+          label: function(ctx) {
+            return ctx.dataset.label + ': ' + ctx.parsed.y;
+          }
+        }}},
+        scales: {
+          x: { stacked: true, grid: { display: false }, ticks: { font: { size: 11 }, color: '#9ca3af', maxTicksLimit: 8 } },
+          yLeft: {
+            type: 'linear',
+            position: 'left',
+            grid: { color: '#f3f4f6' },
+            ticks: { font: { size: 11 }, color: '#6b7280' },
+            beginAtZero: true,
+            title: { display: true, text: 'Cumulative', font: { size: 12, weight: '500' }, color: '#6b7280' }
+          },
+          yRight: {
+            type: 'linear',
+            position: 'right',
+            grid: { drawOnChartArea: false },
+            ticks: { font: { size: 11 }, color: '#9ca3af' },
+            beginAtZero: true,
+            title: { display: true, text: 'Daily', font: { size: 12, weight: '500' }, color: '#9ca3af' }
+          }
+        }
+      }
+    });
+
+    document.getElementById('chart-campaign-label').textContent = campaigns[0].name;
+
+    // --- Select campaign ---
+    function selectCampaign(idx) {
+      selectedCampaignIdx = idx;
+      const c = campaigns[idx];
+
+      overviewChart.data.datasets = getChartDatasets(c);
+      overviewChart.update();
+      document.getElementById('chart-campaign-label').textContent = c.name;
+
+      // re-render table to update highlight
+      const q = document.getElementById('searchCampaign').value.toLowerCase();
+      const filtered = campaigns.filter(c =>
+        c.name.toLowerCase().includes(q) || c.source.includes(q)
+      );
+      renderCampaigns(filtered);
+    }
+
+    renderCampaigns(campaigns);
+
+    function filterCampaigns() {
+      const q = document.getElementById('searchCampaign').value.toLowerCase();
+      const filtered = campaigns.filter(c =>
+        c.name.toLowerCase().includes(q) || c.source.includes(q)
+      );
+      renderCampaigns(filtered);
+    }
+
+    // Date filter
+    function filterByDate() {
+      const from = document.getElementById('dateFrom').value;
+      const to = document.getElementById('dateTo').value;
+      console.log('Filter:', from, 'to', to);
+    }
+  </script>
+</body>
+</html>

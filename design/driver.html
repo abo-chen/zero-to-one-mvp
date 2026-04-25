@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Driver Onboarding</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    * { font-family: 'Inter', sans-serif; }
+    .step-enter { animation: slideIn 0.3s ease-out; }
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateX(20px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+  </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+
+  <!-- Mobile container -->
+  <div class="max-w-md mx-auto min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="bg-white border-b border-gray-200 px-4 py-4 flex items-center gap-3">
+      <div class="w-9 h-9 bg-emerald-600 rounded-lg flex items-center justify-center">
+        <i data-lucide="truck" class="w-5 h-5 text-white"></i>
+      </div>
+      <span class="font-semibold text-gray-900">DriveFleet</span>
+    </header>
+
+    <!-- Progress bar -->
+    <div class="bg-white px-4 pb-4">
+      <div class="flex items-center gap-2 mb-2">
+        <span id="step-label" class="text-sm font-medium text-gray-700">Step 1 of 2</span>
+      </div>
+      <div class="flex gap-2">
+        <div id="bar-1" class="h-1.5 rounded-full bg-emerald-600 flex-1 transition-all duration-300"></div>
+        <div id="bar-2" class="h-1.5 rounded-full bg-gray-200 flex-1 transition-all duration-300"></div>
+      </div>
+    </div>
+
+    <!-- Step 1: Driver Info -->
+    <div id="step-1" class="flex-1 px-4 py-6 step-enter">
+      <h1 class="text-2xl font-bold text-gray-900 mb-1">Driver Sign-Up</h1>
+      <p class="text-gray-500 mb-8">Tell us about yourself to get started.</p>
+
+      <form id="form-driver" class="space-y-5">
+        <!-- Full Name -->
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1.5">Full Name</label>
+          <div class="relative">
+            <i data-lucide="user" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400"></i>
+            <input type="text" id="fullName" placeholder="John Doe"
+              class="w-full pl-10 pr-4 py-2.5 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition" required>
+          </div>
+        </div>
+
+        <!-- Email -->
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1.5">Email</label>
+          <div class="relative">
+            <i data-lucide="mail" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400"></i>
+            <input type="email" id="email" placeholder="john@example.com"
+              class="w-full pl-10 pr-4 py-2.5 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition" required>
+          </div>
+        </div>
+
+        <!-- Phone -->
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1.5">Phone Number</label>
+          <div class="relative">
+            <i data-lucide="phone" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400"></i>
+            <input type="tel" id="phone" placeholder="(555) 123-4567"
+              class="w-full pl-10 pr-4 py-2.5 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition" required>
+          </div>
+        </div>
+
+        <!-- License Number -->
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1.5">Driver's License Number</label>
+          <div class="relative">
+            <i data-lucide="credit-card" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400"></i>
+            <input type="text" id="licenseNumber" placeholder="D123-456-78-901"
+              class="w-full pl-10 pr-4 py-2.5 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition" required>
+          </div>
+        </div>
+
+        <!-- License State -->
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1.5">License State / Province</label>
+          <div class="relative">
+            <i data-lucide="map-pin" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400"></i>
+            <select id="licenseState"
+              class="w-full pl-10 pr-4 py-2.5 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent appearance-none bg-white transition" required>
+              <option value="">Select state</option>
+              <option>Alabama</option><option>Alaska</option><option>Arizona</option><option>Arkansas</option>
+              <option>California</option><option>Colorado</option><option>Connecticut</option><option>Delaware</option>
+              <option>Florida</option><option>Georgia</option><option>Hawaii</option><option>Idaho</option>
+              <option>Illinois</option><option>Indiana</option><option>Iowa</option><option>Kansas</option>
+              <option>Kentucky</option><option>Louisiana</option><option>Maine</option><option>Maryland</option>
+              <option>Massachusetts</option><option>Michigan</option><option>Minnesota</option><option>Mississippi</option>
+              <option>Missouri</option><option>Montana</option><option>Nebraska</option><option>Nevada</option>
+              <option>New Hampshire</option><option>New Jersey</option><option>New Mexico</option><option>New York</option>
+              <option>North Carolina</option><option>North Dakota</option><option>Ohio</option><option>Oklahoma</option>
+              <option>Oregon</option><option>Pennsylvania</option><option>Rhode Island</option><option>South Carolina</option>
+              <option>South Dakota</option><option>Tennessee</option><option>Texas</option><option>Utah</option>
+              <option>Vermont</option><option>Virginia</option><option>Washington</option><option>West Virginia</option>
+              <option>Wisconsin</option><option>Wyoming</option>
+              <option disabled>──────────</option>
+              <option>Alberta</option><option>British Columbia</option><option>Manitoba</option>
+              <option>New Brunswick</option><option>Newfoundland</option><option>Nova Scotia</option>
+              <option>Ontario</option><option>Prince Edward Island</option><option>Quebec</option>
+              <option>Saskatchewan</option>
+            </select>
+            <i data-lucide="chevron-down" class="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none"></i>
+          </div>
+        </div>
+
+        <button type="submit"
+          class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-medium py-3 rounded-lg transition mt-4">
+          Continue to Vehicle Registration
+        </button>
+      </form>
+    </div>
+
+    <!-- Step 2: Vehicle Registration -->
+    <div id="step-2" class="flex-1 px-4 py-6 hidden">
+      <h1 class="text-2xl font-bold text-gray-900 mb-1">Register Your Vehicle</h1>
+      <p class="text-gray-500 mb-8">Add your vehicle details to complete sign-up.</p>
+
+      <form id="form-vehicle" class="space-y-5">
+        <!-- Vehicle Make -->
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1.5">Vehicle Make</label>
+          <div class="relative">
+            <i data-lucide="car" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400"></i>
+            <input type="text" id="vehicleMake" placeholder="Toyota"
+              class="w-full pl-10 pr-4 py-2.5 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition" required>
+          </div>
+        </div>
+
+        <!-- Vehicle Model -->
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1.5">Vehicle Model</label>
+          <div class="relative">
+            <i data-lucide="gauge" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400"></i>
+            <input type="text" id="vehicleModel" placeholder="Camry"
+              class="w-full pl-10 pr-4 py-2.5 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition" required>
+          </div>
+        </div>
+
+        <!-- Vehicle Year -->
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1.5">Vehicle Year</label>
+          <div class="relative">
+            <i data-lucide="calendar" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400"></i>
+            <input type="number" id="vehicleYear" placeholder="2023" min="1990" max="2026"
+              class="w-full pl-10 pr-4 py-2.5 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition" required>
+          </div>
+        </div>
+
+        <!-- Insurance Policy Number -->
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1.5">Insurance Policy Number</label>
+          <div class="relative">
+            <i data-lucide="shield-check" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400"></i>
+            <input type="text" id="insurancePolicy" placeholder="POL-12345678"
+              class="w-full pl-10 pr-4 py-2.5 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition" required>
+          </div>
+        </div>
+
+        <!-- Insurance Expiry Date -->
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1.5">Insurance Expiry Date</label>
+          <div class="relative">
+            <i data-lucide="calendar-clock" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400"></i>
+            <input type="date" id="insuranceExpiry"
+              class="w-full pl-10 pr-4 py-2.5 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition" required>
+          </div>
+        </div>
+
+        <div class="flex gap-3 mt-4">
+          <button type="button" id="btn-back"
+            class="flex-1 border border-gray-300 text-gray-700 font-medium py-3 rounded-lg hover:bg-gray-50 transition">
+            Back
+          </button>
+          <button type="submit"
+            class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-medium py-3 rounded-lg transition">
+            Complete Sign-Up
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Success State -->
+    <div id="step-success" class="flex-1 px-4 py-16 text-center hidden">
+      <div class="w-16 h-16 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-6">
+        <i data-lucide="check-circle-2" class="w-8 h-8 text-emerald-600"></i>
+      </div>
+      <h1 class="text-2xl font-bold text-gray-900 mb-2">You're All Set!</h1>
+      <p class="text-gray-500 mb-8">Your driver application has been submitted.<br>We'll be in touch shortly.</p>
+      <div class="bg-gray-100 rounded-lg p-4 text-sm text-left text-gray-600 space-y-2">
+        <div class="flex justify-between"><span class="text-gray-400">Application ID</span><span class="font-mono font-medium text-gray-900">DRV-20260424-001</span></div>
+        <div class="flex justify-between"><span class="text-gray-400">Campaign</span><span class="font-medium text-gray-900" id="success-campaign">--</span></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    lucide.createIcons();
+
+    const params = new URLSearchParams(window.location.search);
+    const campaignId = params.get('ref') || 'direct';
+    document.getElementById('success-campaign').textContent = campaignId;
+
+    const step1 = document.getElementById('step-1');
+    const step2 = document.getElementById('step-2');
+    const stepSuccess = document.getElementById('step-success');
+    const bar1 = document.getElementById('bar-1');
+    const bar2 = document.getElementById('bar-2');
+    const stepLabel = document.getElementById('step-label');
+
+    function showStep(step) {
+      [step1, step2, stepSuccess].forEach(el => el.classList.add('hidden'));
+      const target = document.getElementById('step-' + step);
+      target.classList.remove('hidden');
+      target.classList.remove('step-enter');
+      void target.offsetWidth;
+      target.classList.add('step-enter');
+
+      if (step === 1) {
+        bar1.className = 'h-1.5 rounded-full bg-emerald-600 flex-1 transition-all duration-300';
+        bar2.className = 'h-1.5 rounded-full bg-gray-200 flex-1 transition-all duration-300';
+        stepLabel.textContent = 'Step 1 of 2';
+      } else if (step === 2) {
+        bar1.className = 'h-1.5 rounded-full bg-emerald-600 flex-1 transition-all duration-300';
+        bar2.className = 'h-1.5 rounded-full bg-emerald-600 flex-1 transition-all duration-300';
+        stepLabel.textContent = 'Step 2 of 2';
+      } else {
+        stepLabel.textContent = 'Complete';
+      }
+      lucide.createIcons();
+    }
+
+    document.getElementById('form-driver').addEventListener('submit', e => {
+      e.preventDefault();
+      showStep(2);
+      window.scrollTo(0, 0);
+    });
+
+    document.getElementById('btn-back').addEventListener('click', () => showStep(1));
+
+    document.getElementById('form-vehicle').addEventListener('submit', e => {
+      e.preventDefault();
+      showStep('success');
+      window.scrollTo(0, 0);
+    });
+  </script>
+</body>
+</html>
