@@ -10,7 +10,7 @@
 Run the following command in your terminal first time. It will automatically install dependencies, run database migrations, seed the initial data, and start the development server:
 
 ```bash
-pnpm setup
+pnpm run setup
 ```
 
 After that, 

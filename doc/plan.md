@@ -308,21 +308,21 @@ Retrieve campaign analytics.
 
 ## 7. Verification Checklist
 
-- [ ] `pnpm install` succeeds
-- [ ] `pnpm prisma migrate dev` runs cleanly
-- [ ] `pnpm prisma db seed` creates 3 campaigns
-- [ ] `pnpm dev` starts without errors at `http://localhost:3000`
-- [ ] `pnpm test` passes all tests (zero failures)
-- [ ] `/signup?ref=1` renders the form with campaign context
-- [ ] Submitting the form creates a driver record
-- [ ] After sign-up, redirect to `/vehicle-registration` works
-- [ ] Adding a vehicle creates a vehicle record linked to the driver
-- [ ] `/dashboard` shows seeded campaigns with correct stats
-- [ ] Date range filter scopes the dashboard data
-- [ ] Sign-ups over time chart renders
-- [ ] No `any` types in codebase
-- [ ] Mobile viewport renders sign-up form correctly
-- [ ] `SETUP.md`, `DECISIONS.md`, `PROMPTS.md` exist and are complete
+- [x] `pnpm install` succeeds
+- [x] `pnpm prisma migrate dev` runs cleanly
+- [x] `pnpm prisma db seed` creates 3 campaigns & many drivers.
+- [x] `pnpm dev` starts without errors at `http://localhost:3000`
+- [x] `pnpm test` passes all tests (zero failures)
+- [x] `/signup?ref=1` renders the form with campaign context
+- [x] Submitting the form creates a driver record
+- [x] After sign-up, redirect to `/vehicle-registration` works
+- [x] Adding a vehicle creates a vehicle record linked to the driver
+- [x] `/dashboard` shows seeded campaigns with correct stats
+- [x] Date range filter scopes the dashboard data
+- [x] Sign-ups over time chart renders
+- [x] No `any` types in codebase
+- [x] Mobile viewport renders sign-up form correctly
+- [x] `SETUP.md`, `DECISIONS.md`, `PROMPTS.md` exist and are complete
 
 ---
 

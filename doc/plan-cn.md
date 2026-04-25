@@ -313,7 +313,7 @@ PROMPTS.md
 
 - [ ] `pnpm install` 成功
 - [ ] `pnpm prisma migrate dev` 正常运行
-- [ ] `pnpm prisma db seed` 创建 3 条活动
+- [ ] `pnpm prisma db seed` 创建 n 条活动，填充司机数据
 - [ ] `pnpm dev` 在 `http://localhost:3000` 正常启动
 - [ ] `pnpm test` 所有测试通过（零失败）
 - [ ] `/signup?ref=1` 渲染注册表单并显示活动信息
