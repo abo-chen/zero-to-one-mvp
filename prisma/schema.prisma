@@ -1,0 +1,46 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Campaign {
+  id        Int      @id @default(autoincrement())
+  name      String
+  source    String
+  createdAt DateTime @default(now())
+  drivers   Driver[]
+}
+
+model Driver {
+  id            Int       @id @default(autoincrement())
+  fullName      String
+  email         String
+  phone         String
+  licenseNumber String
+  licenseState  String
+  campaignId    Int
+  campaign      Campaign  @relation(fields: [campaignId], references: [id])
+  createdAt     DateTime  @default(now())
+  vehicles      Vehicle[]
+
+  @@unique([email, campaignId])
+  @@index([campaignId])
+}
+
+model Vehicle {
+  id               Int      @id @default(autoincrement())
+  driverId         Int
+  driver           Driver   @relation(fields: [driverId], references: [id], onDelete: Cascade)
+  make             String
+  model            String
+  year             Int
+  insurancePolicy  String
+  insuranceExpiry  DateTime
+  createdAt        DateTime @default(now())
+
+  @@index([driverId])
+}
