@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "setup": "pnpm install && pnpm prisma migrate dev && pnpm prisma db seed && pnpm dev",
+    "setup": "pnpm install && pnpm prisma generate && pnpm prisma migrate dev && pnpm prisma db seed && pnpm dev",
     "test": "vitest run",
     "test:watch": "vitest"
   },
@@ -22,6 +22,7 @@
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "date-fns": "^4.1.0",
+    "dotenv": "^17.4.2",
     "lucide-react": "^1.11.0",
     "next": "16.2.4",
     "next-themes": "^0.4.6",

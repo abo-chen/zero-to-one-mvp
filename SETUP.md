@@ -7,6 +7,8 @@
 
 ## Install & Run
 
+No `.env` file required — the database defaults to `file:./prisma/dev.db`. To customize, copy `.env.example` to `.env`.
+
 Run the following command in your terminal first time. It will automatically install dependencies, run database migrations, seed the initial data, and start the development server:
 
 ```bash
