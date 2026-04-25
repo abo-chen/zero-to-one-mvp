@@ -9,11 +9,12 @@ export const createVehicleSchema = z.object({
     .int()
     .min(1900)
     .max(new Date().getFullYear() + 1, "Year cannot be in the far future"),
-  insurancePolicy: z.string().min(1, "Insurance policy is required").max(100),
-  insuranceExpiry: z
-    .coerce
-    .date()
-    .min(new Date(), "Insurance must not be expired"),
+  insurancePolicy: z
+    .string()
+    .min(1, "Insurance policy is required")
+    .max(100)
+    .regex(/^[A-Za-z0-9\-]{5,30}$/, "Only letters, numbers, and hyphens allowed (5-30 chars)"),
+  insuranceExpiry: z.coerce.date(),
 });
 
 export type CreateVehicleInput = z.infer<typeof createVehicleSchema>;
