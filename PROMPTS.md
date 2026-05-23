@@ -8,7 +8,7 @@
 ### Phase 0: Architecture & Planning
 
 **Prompt:**
-> Hello, `doc/TAKE_HOME.md` is the project requirement document. For this MVP, I plan to use Next.js + Tailwind + shadcn/ui + Prisma + SQLite. Core constraint: adhere to `.clauderules`. Please design a step-by-step implementation and testing plan. Save it as `doc/plan.md` in English.
+> Hello, The project requirement document describes a driver onboarding flow and campaign dashboard. For this MVP, I plan to use Next.js + Tailwind + shadcn/ui + Prisma + SQLite. Core constraint: adhere to `.clauderules`. Please design a step-by-step implementation and testing plan. Save it as `doc/plan.md` in English.
 
 *AI generated the plan. I reviewed it and found areas for architectural improvement.*
 
@@ -42,7 +42,7 @@
 *Note: Before diving into React components, I used the AI to generate raw HTML prototypes to nail down the UI/UX layout first.*
 
 **Prompt:**
-> The project will use Next.js, Tailwind, and shadcn for the frontend. Please generate prototype pages `driver.html` and `dashboard.html` in the `design` directory based on `doc/TAKE_HOME.md`.
+> The project will use Next.js, Tailwind, and shadcn for the frontend. Please generate prototype pages `driver.html` and `dashboard.html` in the `design` directory based on the project requirements.
 
 **Prompt (UI/UX Refinement):**
 > For the `dashboard.html` page: Remove the "Summary cards" section. Move the "Campaign table" to where the Summary cards were. The "Sign-ups over time chart" should display data for the first Campaign by default, and its content should change based on the Campaign row clicked in the table. 

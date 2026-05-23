@@ -1,6 +1,6 @@
 项目环境: Ubuntu 24, Ai工具 Claude code, gemini web
 
-- 你好，doc/TAKE_HOME.md 是项目的需求文件，对于这个mvp项目，我准备使用 next.js + Tailwind + shadcn/ui + Prisma + SQLite。核心约束：.clauderules 。请设计分步骤实施和测试方案。保存在 doc/plan.md 英文版。
+- 你好，项目需求文件描述了一个司机注册流程和营销仪表盘。对于这个mvp项目，我准备使用 next.js + Tailwind + shadcn/ui + Prisma + SQLite。核心约束：.clauderules 。请设计分步骤实施和测试方案。保存在 doc/plan.md 英文版。
 
 - 两点讨论1  你在计划中提到注册成功后将 driver ID 设入 cookie 并重定向到车辆登记页，我觉得有更优雅的 MVP 方案（URL传参）。 2 Dashboard 的“实时计算”压力：在 GET /api/campaigns 的定义中，你提到了每次请求都会做实时聚合查询，对于第二阶段并发流量高，1 建议加优化索引 2 建议将实现实体化视图或背景 cron 作业来缓存每日快照。
 
@@ -15,7 +15,7 @@
 - commit
 
 - /clear
-- 项目将使用 next.js tailwind shadcn 构建前端。请在根据doc/TAKE_HOME.md在 design目录生成原型页面 driver.html dashboard.html。
+- 项目将使用 next.js tailwind shadcn 构建前端。请根据项目需求在 design目录生成原型页面 driver.html dashboard.html。
 
 - dashboard.html 页面 <!-- Summary cards --> 取消，<!-- Campaign table --> 移动到 Summary cards 的位置，<!-- Sign-ups over time chart --> 默认显示第一个 Campaign 的数据， 表格内容根据点击的 Campaign 行数据变化。这个表格我想用每天重叠的柱状图表示注册成功数（绿色）和注册总数（蓝色），叠加每天的累计总注册成功数（绿线）和累计注册总数。
 

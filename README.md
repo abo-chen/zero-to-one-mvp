@@ -15,7 +15,7 @@ The task required building two core functional modules within 4–8 hours:
 
 The requirement was clear: **A working MVP + clear decision documentation beats over-engineered code**.
 
-> 📄 Full prompt: [TAKE_HOME.md](doc/TAKE_HOME.md)
+> 📄 The full requirements are summarized above. See [DECISIONS.md](DECISIONS.md) for architectural trade-offs.
 
 ![Dashboard](doc/dashboard.png)
 ![Registration](doc/registration.png)
